@@ -2,7 +2,7 @@
 
 ## 构建
 
-前置条件：JDK 25、Vulkan 1.1 loader 与驱动、Gradle 9.8.0+（26.4 分支的 Loom 1.19.7 硬性要求；26.3/26.2 仍可用 9.7.1）。构建并完整测试：
+前置条件：JDK 25、Vulkan 1.0+ loader 与驱动、Gradle 9.8.0+（26.4 分支的 Loom 1.19.7 硬性要求；26.3/26.2 仍可用 9.7.1）。构建并完整测试：
 
 ```sh
 gradle --no-daemon clean check jar

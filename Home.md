@@ -1,6 +1,6 @@
 # LavaFlow Wiki
 
-LavaFlow 是 Minecraft Blaze3D API 的实验性 **Vulkan 1.1 图形后端**：用自有的 LWJGL Vulkan 实现替换 Blaze3D 实际渲染路径，从不调用 OpenGL；为不支持 dynamic rendering、synchronization2、push descriptors、multi-draw indirect 等特性的 Vulkan 1.1 设备提供兼容路径，并兼容 Sodium 0.9.4+ 的 Vulkan 地形路径。
+LavaFlow 是 Minecraft Blaze3D API 的实验性 **Vulkan 1.0+ 图形后端**：用自有的 LWJGL Vulkan 实现替换 Blaze3D 实际渲染路径，从不调用 OpenGL；为不支持 dynamic rendering、synchronization2、push descriptors、multi-draw indirect 等特性的 Vulkan 1.0 / 1.1+ 设备提供兼容路径，并兼容 Sodium 0.9.4+ 的 Vulkan 地形路径。
 
 > **100% AI 生成的项目**：源代码与文档 100% 由 AI 在人类指导下生成，属于实验性实现。依赖前请先审计代码并在自己的硬件上测试，并保留一个已知可用的旧 JAR。
 
@@ -30,7 +30,7 @@ LavaFlow 是 Minecraft Blaze3D API 的实验性 **Vulkan 1.1 图形后端**：�
 | Minecraft | 26.4.1 / 26.3 / 26.2（对应分支） |
 | 模组加载器 | Fabric Loader 0.19.5+（26.2 分支 0.19.3+） |
 | 运行时 | Java 25 |
-| 图形 API | Vulkan 1.1 |
+| 图形 API | Vulkan 1.0+ |
 | Sodium（可选） | 0.9.4 及以上 |
 | Vitrail Shaders / Iris Shaders | 不兼容（`breaks`） |
 
