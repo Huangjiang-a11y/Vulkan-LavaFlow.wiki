@@ -10,7 +10,7 @@
 - Vulkan 原生纹理传输、blit、清除与呈现
 - 缩放与交换链重建处理
 - 最终呈现 blit 时反转目标 Y 坐标
-- **SPIR-V 版本降级**，使 Vulkan 1.0/1.1 设备可执行前端编译出的 SPIR-V 1.5 模块
+- **SPIR-V 版本降级**，使 Vulkan 1.1 设备可执行前端编译出的 SPIR-V 1.5 模块
 - Sodium 0.9.2 兼容：Sodium 的 Vulkan 地形路径在 LavaFlow 上运行（`ext_multidraw` / indirect），而非回退到 OpenGL
 - 描述符集与所属布局绑定生命周期：重载着色器后不会命中为已释放布局建成的条目
 
@@ -26,7 +26,7 @@ LavaFlow Fabric 适配器（dev.lavaflow.minecraft）
         |
 LavaFlow Vulkan 后端（dev.lavaflow.vulkan）
         |
-Vulkan 1.0+
+Vulkan 1.1
 ```
 
 面向 Minecraft 的适配器位于 `dev.lavaflow.minecraft`。`dev.lavaflow.vulkan` 下的独立 Vulkan 渲染器不包含任何 Minecraft 类，从而将 Vulkan 资源所有权与批处理策略与 Minecraft 解耦。

@@ -7,15 +7,13 @@
 | Minecraft | 26.4.1（`26.4` 分支）；26.3（`26.3` 分支）；26.2（`26.2` 分支） |
 | 模组加载器 | Fabric Loader 0.19.5 或更高（26.2 分支为 0.19.3 或更高） |
 | Minecraft 运行时 | Java 25 |
-| 图形 API | Vulkan 1.0+ |
+| 图形 API | Vulkan 1.1 |
 | Sodium（可选） | 0.9.4 及以上（只影响 Sodium 地形路径，见[功能与架构](https://github.com/Huangjiang-a11y/Vulkan-LavaFlow/wiki/Architecture)的 Sodium 兼容说明） |
 | Vitrail Shaders | 不兼容：`breaks` 声明，装了它加载器直接拒绝启动（见"已知限制"） |
 | Iris Shaders | 不兼容（1.12.4 起含 Vulkan 路径的版本同样如此）：`breaks` 声明（见"已知限制"） |
 | 桌面 smoke 渲染器 | Java 21 字节码 |
 
-后端为不具备以下能力的 Vulkan 1.0 / 1.1+ 设备提供兼容路径：dynamic rendering、synchronization2、push descriptors、multi-draw indirect、非 solid fill mode、顶点属性除数。桌面端与 ARM64 Android 设备均在范围内。实际驱动行为与性能因 GPU 而异。
-
-Vulkan 1.0 路径：实例版本下限为 1.0（`-Dlavaflow.forceVulkanVersion` 接受 `1.0`～`1.4`）；1.0 实例按 loader 是否提供启用 `VK_KHR_get_physical_device_properties2`，经 KHR 入口查询 features2 / properties2，没有时只查核心特性并关闭依赖能力；dynamic rendering 在 1.0 上还要求 `VK_KHR_create_renderpass2`、`VK_KHR_depth_stencil_resolve`、`VK_KHR_multiview`、`VK_KHR_maintenance2`。1.0 设备只接受 SPIR-V 1.0（26.2 着色器编译目标选 `vulkan_1_0` / `spirv_1_0`，26.3/26.4 模块头降到 SPIR-V 1.0）。`maxMemoryAllocationSize` 无法经维护3查询时回退到最大 device-local 堆。
+后端为不具备以下能力的 Vulkan 1.1 设备提供兼容路径：dynamic rendering、synchronization2、push descriptors、multi-draw indirect、非 solid fill mode、顶点属性除数。桌面端与 ARM64 Android 设备均在范围内。实际驱动行为与性能因 GPU 而异。
 
 ### 为什么在 Vulkan 1.1 设备上需要 LavaFlow
 
@@ -42,7 +40,7 @@ shaderc_compile_options_set_target_env(options, shaderc_target_env_vulkan,
 
 - 其余字节（指令、调试信息，以及描述符集布局与管线状态所依赖的 binding / location 修饰）逐字节保留；
 - 设备本就能接受时**原样透传**，能力足够的设备因此完全不受影响；
-- 上限由 `LavaFlowVulkanContext.maxSpirvVersion()` 按有效设备版本（实例与设备的较低者）推导（1.0 → 1.0，1.1 → 1.3，1.2 → 1.5，1.3 → 1.6，1.1 且启用 `VK_KHR_spirv_1_4` → 1.4）。
+- 上限由 `LavaFlowVulkanContext.maxSpirvVersion()` 按设备 `apiVersion` 推导（1.1 → 1.3，1.2 → 1.5，1.3 → 1.6，1.1 且启用 `VK_KHR_spirv_1_4` → 1.4）。
 
 前提是着色器没有使用高于目标版本的指令——版本字反映的是编译目标环境，而非着色器实际需要的指令；对前端产出的这批 GLSL 成立。若怀疑降级本身有问题，可用 `-Dlavaflow.noSpirvDowngrade=true` 关闭降级做 A/B 对照。
 
@@ -111,7 +109,7 @@ shaderc_compile_options_set_target_env(options, shaderc_target_env_vulkan,
 
 - 其余字节（指令、调试信息，以及描述符集布局与管线状态所依赖的 binding / location 修饰）逐字节保留；
 - 设备本就能接受时**原样透传**，能力足够的设备因此完全不受影响；
-- 上限由 `LavaFlowVulkanContext.maxSpirvVersion()` 按有效设备版本（实例与设备的较低者）推导（1.0 → 1.0，1.1 → 1.3，1.2 → 1.5，1.3 → 1.6，1.1 且启用 `VK_KHR_spirv_1_4` → 1.4）。
+- 上限由 `LavaFlowVulkanContext.maxSpirvVersion()` 按设备 `apiVersion` 推导（1.1 → 1.3，1.2 → 1.5，1.3 → 1.6，1.1 且启用 `VK_KHR_spirv_1_4` → 1.4）。
 
 前提是着色器没有使用高于目标版本的指令——版本字反映的是编译目标环境，而非着色器实际需要的指令；对前端产出的这批 GLSL 成立。若怀疑降级本身有问题，可用 `-Dlavaflow.noSpirvDowngrade=true` 关闭降级做 A/B 对照。
 
